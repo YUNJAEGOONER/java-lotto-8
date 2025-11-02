@@ -35,7 +35,11 @@ public class LottoController {
     }
 
     private LottoGame setWinningNumbers(){
-        LottoGame lottoGame = new LottoGame(List.of(0, 22, 12, 24, 35, 20), 10);
+        outputView.printInsertLottoNumbers();
+        String winningNumbers = inputView.setWinningNumbers();
+        //TODO: parse Winning Numbers
+        int bonusNumbers = inputView.bonusNumber();
+        LottoGame lottoGame = new LottoGame(List.of(1,2,3,4,5,6), bonusNumbers);
         return lottoGame;
     }
 
