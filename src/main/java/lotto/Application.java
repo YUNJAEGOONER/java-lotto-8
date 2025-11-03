@@ -1,7 +1,7 @@
 package lotto;
 
-import lotto.View.InputView;
-import lotto.View.OutputView;
+import lotto.view.InputView;
+import lotto.view.OutputView;
 import lotto.controller.LottoController;
 
 public class Application {

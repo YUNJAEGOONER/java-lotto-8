@@ -1,4 +1,4 @@
-package lotto.View;
+package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
 import lotto.exception.LottoException;
@@ -16,13 +16,13 @@ public class InputView {
         }
     }
 
-    public String setWinningNumbers() {
+    public String enterWinningNumbers() {
         String winningNumbers = Console.readLine();
         validateNumbersAndDelimiter(winningNumbers);
         return winningNumbers;
     }
 
-    public int setBonusNumber() {
+    public int enterBonusNumber() {
         String bonusNumber = Console.readLine();
         return validateBonusNumbers(bonusNumber);
     }
@@ -43,10 +43,10 @@ public class InputView {
     }
 
     private void validateNumbersAndDelimiter(String numbers) {
-        if (!numbers.matches("[0-9,]+")) {
+        if (!numbers.matches("[0-9,]+")) { //숫자, Delimiter 로만 이루어진 입력인지
             throw new IllegalArgumentException(LottoException.LOTTO_NUMBER_INPUT);
         }
-        if(numbers.charAt(numbers.length() - 1) == ','){
+        if(numbers.charAt(numbers.length() - 1) == ','){ //마지막은 숫자로 끝나야함
             throw new IllegalArgumentException(LottoException.LOTTO_NUMBER_INPUT);
         }
     }

@@ -3,6 +3,7 @@ package lotto.domain;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import lotto.exception.LottoException;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -14,7 +15,7 @@ public class Lotto {
 
     private void validate(List<Integer> numbers) {
         if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+            throw new IllegalArgumentException(LottoException.LOTTO_NUMBER_SIZE);
         }
         checkDuplicate(numbers);
     }
@@ -22,7 +23,7 @@ public class Lotto {
     private void checkDuplicate(List<Integer> numbers){
         Set<Integer> numSets = new HashSet<>(numbers);
         if(numSets.size() != 6){
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복 되어서 안됩니다.");
+            throw new IllegalArgumentException(LottoException.LOTTO_NUMBER_DUPLICATE);
         }
     }
 

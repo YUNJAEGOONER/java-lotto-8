@@ -2,8 +2,8 @@ package lotto.builder;
 
 import java.util.List;
 import lotto.parser.InputParser;
-import lotto.View.InputView;
-import lotto.View.OutputView;
+import lotto.view.InputView;
+import lotto.view.OutputView;
 import lotto.domain.LottoGame;
 import lotto.exception.LottoException;
 
@@ -22,7 +22,7 @@ public class LottoGameBuilder {
         while (true){
             try{
                 outputView.printLottoNumbersInfo();
-                String winningNumbers = inputView.setWinningNumbers();
+                String winningNumbers = inputView.enterWinningNumbers();
                 return InputParser.parseNumbers(winningNumbers);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
@@ -34,7 +34,7 @@ public class LottoGameBuilder {
         outputView.printBonusNumbersInfo();
         while (true){
             try {
-                int bonusNumber = inputView.setBonusNumber();
+                int bonusNumber = inputView.enterBonusNumber();
                 checkDuplicateNumber(numbers, bonusNumber);
                 return bonusNumber;
             }

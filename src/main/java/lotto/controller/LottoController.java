@@ -2,8 +2,8 @@ package lotto.controller;
 
 import java.util.Map;
 import lotto.domain.Rank;
-import lotto.View.InputView;
-import lotto.View.OutputView;
+import lotto.view.InputView;
+import lotto.view.OutputView;
 import lotto.domain.LottoCalculator;
 import lotto.domain.LottoGame;
 import lotto.domain.LottoWallet;

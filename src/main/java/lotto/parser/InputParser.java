@@ -45,7 +45,7 @@ public class InputParser {
 
     private static void validateRange(List<Integer> winningNumbers){
         for(Integer number : winningNumbers){
-            if(number < 0 || number > 45){
+            if(number <= 0 || number > 45){
                 throw new IllegalArgumentException(LottoException.LOTTO_NUMBER_RANGE);
             }
         }
