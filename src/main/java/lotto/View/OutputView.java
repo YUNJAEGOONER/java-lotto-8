@@ -2,7 +2,7 @@ package lotto.View;
 
 import java.util.List;
 import java.util.Map;
-import lotto.Lotto;
+import lotto.domain.Lotto;
 import lotto.Rank;
 
 public class OutputView {

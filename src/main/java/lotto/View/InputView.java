@@ -1,12 +1,12 @@
 package lotto.View;
 
 import camp.nextstep.edu.missionutils.Console;
+import lotto.exception.LottoException;
 
 public class InputView {
 
     public int insertMoney(){
-
-        while (true){
+        while (true) {
             try {
                 String input = Console.readLine();
                 return validateMoney(input);
@@ -14,7 +14,6 @@ public class InputView {
                 System.out.println(e.getMessage());
             }
         }
-
     }
 
     public String setWinningNumbers(){
@@ -32,15 +31,15 @@ public class InputView {
         try{
             int money = Integer.parseInt(input);
             if(money < 0){
-                throw new IllegalArgumentException("[ERROR] 구입 금액 양수이어야 합니다.");
+                throw new IllegalArgumentException(LottoException.MONEY_NEGATIVE_NOT_ALLOWED);
             }
             if(money % 1000 != 0){
-                throw new IllegalArgumentException("[ERROR] 구입 금액은 1000원 단위이어야 합니다.");
+                throw new IllegalArgumentException(LottoException.MONEY_FORMAT);
             }
             return money;
         }
         catch (NumberFormatException e){
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 숫자로 입력해야 합니다.");
+            throw new IllegalArgumentException(LottoException.MONEY_NUMBER_FORMAT);
         }
     }
 

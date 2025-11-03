@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Map;
 import lotto.View.InputView;
 import lotto.View.OutputView;
+import lotto.domain.LottoGame;
+import lotto.domain.LottoWallet;
 
 public class LottoController {
 
