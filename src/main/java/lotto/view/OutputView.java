@@ -25,7 +25,7 @@ public class OutputView {
         printRank();
         Rank[] ranks = Rank.values();
         Arrays.sort(ranks, (r1, r2) -> Integer.compare(r1.getPrice(), r2.getPrice()) );
-        for(Rank rank : Rank.values()){
+        for(Rank rank : ranks){
             Integer count = rankList.get(rank);
             if(count == null){
                 count = 0;
@@ -34,7 +34,6 @@ public class OutputView {
                 System.out.printf(rank.getInfo() + " (%,d원) - %d개\n", rank.getPrice(), count);
             }
         }
-
     }
 
     public void printInsertMoney(){
