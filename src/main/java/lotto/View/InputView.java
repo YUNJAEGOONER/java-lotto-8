@@ -5,8 +5,16 @@ import camp.nextstep.edu.missionutils.Console;
 public class InputView {
 
     public int insertMoney(){
-        String input = Console.readLine();
-        return validateMoney(input);
+
+        while (true){
+            try {
+                String input = Console.readLine();
+                return validateMoney(input);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+
     }
 
     public String setWinningNumbers(){

@@ -15,16 +15,23 @@ public class OutputView {
         }
     }
 
+    private void printRank(){
+        System.out.println("당첨 통계");
+        System.out.println("---");
+    }
+
     public void printMyRank(Map<Rank, Integer> rankList){
+        printRank();
         for(Rank rank : Rank.values()){
             Integer count = rankList.get(rank);
             if(count == null){
                 count = 0;
             }
             if(!rank.equals(Rank.FAIL)){
-                System.out.println(rank.toString() + " : " + count);
+                System.out.printf(rank.getInfo() + "(%,d) - %d개\n", rank.getPrice(), count);
             }
         }
+
     }
 
     public void printInsertMoney(){

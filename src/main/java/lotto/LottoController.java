@@ -17,6 +17,7 @@ public class LottoController {
 
     public void playLottery(){
         int money = insertMoney();
+        //int money = 12000;
         LottoWallet lottoWallet = buyLotto(money);
         LottoGame lottoGame = setWinningNumbers();
         Map<Rank, Integer> result = getResult(lottoGame, lottoWallet);
@@ -36,10 +37,10 @@ public class LottoController {
 
     private LottoGame setWinningNumbers(){
         outputView.printInsertLottoNumbers();
-        String winningNumbers = inputView.setWinningNumbers();
+        //String winningNumbers = inputView.setWinningNumbers();
         //TODO: parse Winning Numbers
-        int bonusNumbers = inputView.bonusNumber();
-        LottoGame lottoGame = new LottoGame(List.of(1,2,3,4,5,6), bonusNumbers);
+        //int bonusNumbers = inputView.bonusNumber();
+        LottoGame lottoGame = new LottoGame(List.of(5, 10, 39, 13, 38, 32), 17);
         return lottoGame;
     }
 
