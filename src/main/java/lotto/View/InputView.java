@@ -5,7 +5,7 @@ import lotto.exception.LottoException;
 
 public class InputView {
 
-    public int insertMoney(){
+    public int insertMoney() {
         while (true) {
             try {
                 String input = Console.readLine();
@@ -16,51 +16,55 @@ public class InputView {
         }
     }
 
-    public String setWinningNumbers(){
+    public String setWinningNumbers() {
         String winningNumbers = Console.readLine();
-        validateNumbers(winningNumbers);
+        validateNumbersAndDelimiter(winningNumbers);
         return winningNumbers;
     }
 
-    public int bonusNumber(){
+    public int setBonusNumber() {
         String bonusNumber = Console.readLine();
-        return bonusNumbers(bonusNumber);
+        return validateBonusNumbers(bonusNumber);
     }
 
-    private int validateMoney(String input){
-        try{
+    private int validateMoney(String input) {
+        try {
             int money = Integer.parseInt(input);
-            if(money < 0){
+            if (money < 0) {
                 throw new IllegalArgumentException(LottoException.MONEY_NEGATIVE_NOT_ALLOWED);
             }
-            if(money % 1000 != 0){
+            if (money % 1000 != 0) {
                 throw new IllegalArgumentException(LottoException.MONEY_FORMAT);
             }
             return money;
-        }
-        catch (NumberFormatException e){
+        } catch (NumberFormatException e) {
             throw new IllegalArgumentException(LottoException.MONEY_NUMBER_FORMAT);
         }
     }
 
-    private void validateNumbers(String numbers){
+    private void validateNumbersAndDelimiter(String numbers) {
         if (!numbers.matches("[0-9,]+")) {
-            throw new IllegalArgumentException("[ERROR] 숫자와 구분자(,)만 포함해야 합니다.");
+            throw new IllegalArgumentException(LottoException.LOTTO_NUMBER_INPUT);
+        }
+        if(numbers.charAt(numbers.length() - 1) == ','){
+            throw new IllegalArgumentException(LottoException.LOTTO_NUMBER_INPUT);
         }
     }
 
-    private int bonusNumbers(String num){
+    private int validateBonusNumbers(String num) {
         try{
+            if(num.startsWith("0")){
+                throw new IllegalArgumentException(LottoException.BONUS_NUMBER_FORMAT);
+            }
             int bonusNumber = Integer.parseInt(num);
-            if(bonusNumber < 0 || bonusNumber > 45){
-                throw new IllegalArgumentException("[ERROR] 구입 금액 양수이어야 합니다.");
+            if (bonusNumber < 0 || bonusNumber > 45) {
+                throw new IllegalArgumentException(LottoException.BONUS_NUMBER_RANGE);
             }
             return bonusNumber;
         }
         catch (NumberFormatException e){
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 숫자로 입력해야 합니다.");
+            throw new IllegalArgumentException(LottoException.BONUS_NUMBER_INPUT);
         }
-
     }
 
 

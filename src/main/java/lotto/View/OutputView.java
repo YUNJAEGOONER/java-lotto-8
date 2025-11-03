@@ -16,7 +16,7 @@ public class OutputView {
     }
 
     private void printRank(){
-        System.out.println("당첨 통계");
+        System.out.println("\n당첨 통계");
         System.out.println("---");
     }
 
@@ -28,7 +28,7 @@ public class OutputView {
                 count = 0;
             }
             if(!rank.equals(Rank.FAIL)){
-                System.out.printf(rank.getInfo() + "(%,d) - %d개\n", rank.getPrice(), count);
+                System.out.printf(rank.getInfo() + " (%,d원) - %d개\n", rank.getPrice(), count);
             }
         }
 
@@ -38,12 +38,16 @@ public class OutputView {
         System.out.println("구입 금액을 입력해 주세요.");
     }
 
-    public void printInsertLottoNumbers(){
-        System.out.println("당첨 번호를 입력해 주세요.");
+    public void printLottoNumbersInfo(){
+        System.out.println("\n당첨 번호를 입력해 주세요.");
+    }
+
+    public void printBonusNumbersInfo(){
+        System.out.println("\n보너스 번호를 입력해 주세요.");
     }
 
     public void printRevenue(String revenue){
-        System.out.printf("총 수익률은 %s%% 입니다.\n", revenue);
+        System.out.printf("총 수익률은 %s%%입니다.\n", revenue);
     }
 
 }

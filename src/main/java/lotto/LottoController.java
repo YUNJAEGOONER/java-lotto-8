@@ -6,6 +6,7 @@ import lotto.View.InputView;
 import lotto.View.OutputView;
 import lotto.domain.LottoGame;
 import lotto.domain.LottoWallet;
+import lotto.exception.LottoException;
 
 public class LottoController {
 
@@ -19,9 +20,10 @@ public class LottoController {
 
     public void playLottery(){
         int money = insertMoney();
-        //int money = 12000;
         LottoWallet lottoWallet = buyLotto(money);
-        LottoGame lottoGame = setWinningNumbers();
+        List<Integer> winningNumber = setWinningNumbers();
+        int bonusNumber = setBonusNumber(winningNumber);
+        LottoGame lottoGame = new LottoGame(winningNumber, bonusNumber);
         Map<Rank, Integer> result = getResult(lottoGame, lottoWallet);
         calculateRevenue(result, money);
     }
@@ -37,13 +39,36 @@ public class LottoController {
         return lottoWallet;
     }
 
-    private LottoGame setWinningNumbers(){
-        outputView.printInsertLottoNumbers();
-        String winningNumbers = inputView.setWinningNumbers();
-        //TODO: parse Winning Numbers
-        int bonusNumbers = inputView.bonusNumber();
-        LottoGame lottoGame = new LottoGame(List.of(1,2,3,4,5,6), 7);
-        return lottoGame;
+    private List<Integer> setWinningNumbers(){
+        while (true){
+            try{
+                outputView.printLottoNumbersInfo();
+                String winningNumbers = inputView.setWinningNumbers();
+                return InputParser.parseNumbers(winningNumbers);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private int setBonusNumber(List<Integer> numbers){
+        outputView.printBonusNumbersInfo();
+        while (true){
+            try {
+                int bonusNumber = inputView.setBonusNumber();
+                checkDuplicateNumber(numbers, bonusNumber);
+                return bonusNumber;
+            }
+            catch (IllegalArgumentException e){
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private void checkDuplicateNumber(List<Integer> numbers, int bonusNumber){
+        if(numbers.contains(bonusNumber)){
+            throw new IllegalArgumentException(LottoException.BONUS_NUMBER_DUPLICATE);
+        }
     }
 
     private Map<Rank, Integer> getResult(LottoGame lottoGame, LottoWallet lottoWallet){
