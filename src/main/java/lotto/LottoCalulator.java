@@ -8,12 +8,36 @@ import lotto.View.OutputView;
 
 public class LottoCalulator {
 
-    public static void calculate(Map<Rank, Integer> result, int round){
-        int sum = 0;
+    private final Map<Rank, Integer> result;
+
+    private final int money;
+
+    public LottoCalulator(Map<Rank, Integer> result, int money) {
+        this.result = result;
+        this.money = money;
+    }
+
+    public String calculate(){
+        int sum = getSum(0);
+        double revenue = getRevenue(sum);
+        return roundRevenue(revenue);
+    }
+
+    private int getSum(int sum){
         for(Rank rank : result.keySet()){
             sum += (rank.getPrice() * result.get(rank));
         }
-        System.out.println(sum);
+        return sum;
     }
+
+    private double getRevenue(int price){
+        return (double) (price) / money * 100;
+    }
+
+
+    private String roundRevenue(double revenue){
+        return String.format("%.1f", revenue);
+    }
+
 
 }

@@ -42,4 +42,8 @@ public class OutputView {
         System.out.println("당첨 번호를 입력해 주세요.");
     }
 
+    public void printRevenue(String revenue){
+        System.out.printf("총 수익률은 %s%% 입니다.\n", revenue);
+    }
+
 }

@@ -37,10 +37,10 @@ public class LottoController {
 
     private LottoGame setWinningNumbers(){
         outputView.printInsertLottoNumbers();
-        //String winningNumbers = inputView.setWinningNumbers();
+        String winningNumbers = inputView.setWinningNumbers();
         //TODO: parse Winning Numbers
-        //int bonusNumbers = inputView.bonusNumber();
-        LottoGame lottoGame = new LottoGame(List.of(5, 10, 39, 13, 38, 32), 17);
+        int bonusNumbers = inputView.bonusNumber();
+        LottoGame lottoGame = new LottoGame(List.of(1,2,3,4,5,6), 7);
         return lottoGame;
     }
 
@@ -51,7 +51,9 @@ public class LottoController {
     }
 
     private void calculateRevenue(Map<Rank, Integer> result, int money){
-        LottoCalulator.calculate(result, money);
+        LottoCalulator lottoCalulator = new LottoCalulator(result, money);
+        String revenue = lottoCalulator.calculate();
+        outputView.printRevenue(revenue);
     }
 
 
