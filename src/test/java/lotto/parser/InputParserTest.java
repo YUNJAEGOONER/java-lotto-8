@@ -61,6 +61,5 @@ class InputParserTest {
         assertThat(e.getMessage()).isEqualTo(LottoException.LOTTO_NUMBER_DUPLICATE);
     }
 
-
 }
 

@@ -71,6 +71,14 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    void 로또번호와_보너스번호가_중복되는_경우_예외발생() {
+        assertSimpleTest(() -> {
+            runException("35000", "1,2,3,4,5,6", "6");
+            assertThat(output()).contains(LottoException.BONUS_NUMBER_DUPLICATE);
+        });
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
