@@ -1,9 +1,10 @@
 package lotto.View;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import lotto.domain.Lotto;
-import lotto.Rank;
+import lotto.domain.Rank;
 
 public class OutputView {
 
@@ -22,6 +23,8 @@ public class OutputView {
 
     public void printMyRank(Map<Rank, Integer> rankList){
         printRank();
+        Rank[] ranks = Rank.values();
+        Arrays.sort(ranks, (r1, r2) -> Integer.compare(r1.getPrice(), r2.getPrice()) );
         for(Rank rank : Rank.values()){
             Integer count = rankList.get(rank);
             if(count == null){

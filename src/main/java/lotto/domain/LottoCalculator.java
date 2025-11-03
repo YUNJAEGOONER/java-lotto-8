@@ -1,14 +1,14 @@
-package lotto;
+package lotto.domain;
 
 import java.util.Map;
 
-public class LottoCalulator {
+public class LottoCalculator {
 
     private final Map<Rank, Integer> result;
 
     private final int money;
 
-    public LottoCalulator(Map<Rank, Integer> result, int money) {
+    public LottoCalculator(Map<Rank, Integer> result, int money) {
         this.result = result;
         this.money = money;
     }
@@ -29,7 +29,6 @@ public class LottoCalulator {
     private double getRevenue(int price){
         return (double) (price) / money * 100;
     }
-
 
     private String roundRevenue(double revenue){
         return String.format("%.1f", revenue);
